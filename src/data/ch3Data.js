@@ -1,6 +1,6 @@
 /**
  * Structured content & principle tables for Chapter 3: Memory & Knowledge Base.
- * Grounded in reading_notes/03_用户记忆与知识库.md.
+ * Grounded in bojieli/ai-agent-book Ch.3.
  */
 
 export const CH3_TOC = [
@@ -81,17 +81,17 @@ export const RRF_DOCS = [
     snippet: 'AdamW 参数 gamma_lr_0.001 与 weight_decay=1e-2 可避免第 3 轮梯度爆炸 NaN。',
     ranks: {
       exact: { bm25: 1, dense: 3 },
-      semantic: { bm25: 4, dense: 2 },
+      semantic: { bm25: 2, dense: 2 },
       hybrid: { bm25: 1, dense: 1 },
     },
   },
   {
     id: 'd2',
     title: 'kv_cache_guide.md（显存篇）',
-    snippet: '通过固定系统提示词前缀与 PagedAttention 分页，显著缓解长上下文推理 OOM。',
+    snippet: '通过固定系统提示词前缀与 PagedAttention（分页注意力显存管理），显著缓解长上下文推理 OOM（Out of Memory，显存溢出）。',
     ranks: {
-      exact: { bm25: 4, dense: 2 },
-      semantic: { bm25: 2, dense: 1 },
+      exact: { bm25: 3, dense: 2 },
+      semantic: { bm25: 1, dense: 1 },
       hybrid: { bm25: 4, dense: 3 },
     },
   },
@@ -100,8 +100,8 @@ export const RRF_DOCS = [
     title: 'debug_checklist.md（排查清单）',
     snippet: '遇 loss 发散时先查学习率与混合精度溢出，再用最小 batch 验证梯度是否正常回传。',
     ranks: {
-      exact: { bm25: 3, dense: 1 },
-      semantic: { bm25: 1, dense: 3 },
+      exact: { bm25: 4, dense: 1 },
+      semantic: { bm25: 3, dense: 3 },
       hybrid: { bm25: 2, dense: 2 },
     },
   },
@@ -111,7 +111,7 @@ export const RRF_DOCS = [
     snippet: 'smith2025adam 讨论了稳定学习率预热策略；vaswani2017 为注意力原论文。',
     ranks: {
       exact: { bm25: 2, dense: 4 },
-      semantic: { bm25: 3, dense: 4 },
+      semantic: { bm25: 4, dense: 4 },
       hybrid: { bm25: 3, dense: 4 },
     },
   },
@@ -121,12 +121,12 @@ export const RRF_QUERIES = [
   {
     id: 'exact',
     label: '精确变量：gamma_lr_0.001',
-    takeaway: '纯向量检索把泛谈发散的 debug_checklist 排第 1；靠 BM25 把精确命中变量名的 train_notes 拉回第 1，RRF 稳稳守住正确答案。',
+    takeaway: '纯向量检索把泛谈发散的 debug_checklist 排第 1（但 BM25 垫底 #4）；靠 BM25 把精确命中变量名的 train_notes 拉回第 1，RRF（0.03227 > 0.03202）稳稳胜过后者。',
   },
   {
     id: 'semantic',
     label: '同义语义：防长上下文显存爆炸',
-    takeaway: '原文写的是“长上下文推理 OOM”，没出现“显存爆炸”四字。Dense 向量准确懂了同义表达，把 kv_cache_guide 推上榜首。',
+    takeaway: '原文写的是“长上下文推理 OOM”，没出现“显存爆炸”四字。BM25 仅靠“显存/长上下文”部分词面命中，Dense 向量准确理解了“显存爆炸 ≈ OOM”，两路合力将 kv_cache_guide 稳推榜首。',
   },
   {
     id: 'hybrid',

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CheckCircle2, HelpCircle, RotateCcw, XCircle } from 'lucide-react';
+import RichInlineText from './RichInlineText.jsx';
 
 export default function ChapterQuiz({ quiz }) {
   const [picked, setPicked] = useState(null);
@@ -17,7 +18,7 @@ export default function ChapterQuiz({ quiz }) {
           <span className="quiz-badge">
             <HelpCircle size={13} /> 10 秒自测
           </span>
-          <span className="quiz-question">{quiz.question}</span>
+          <span className="quiz-question"><RichInlineText text={quiz.question} /></span>
         </div>
         {answered && (
           <button
@@ -49,7 +50,7 @@ export default function ChapterQuiz({ quiz }) {
               onClick={() => setPicked(idx)}
             >
               <span className="quiz-opt-letter">{letters[idx] || idx + 1}</span>
-              <span className="quiz-opt-text">{opt}</span>
+              <span className="quiz-opt-text"><RichInlineText text={opt} /></span>
             </button>
           );
         })}
@@ -60,7 +61,7 @@ export default function ChapterQuiz({ quiz }) {
           {isCorrect ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
           <div>
             <strong>{isCorrect ? '回答正确！' : '再想想～ '}</strong>
-            <span>{quiz.explanation}</span>
+            <span><RichInlineText text={quiz.explanation} /></span>
           </div>
         </div>
       )}

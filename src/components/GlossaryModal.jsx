@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, BookMarked, Search, X } from 'lucide-react';
 import { GLOSSARY_CATEGORIES, GLOSSARY_TERMS } from '../data/glossary.js';
+import RichInlineText from './RichInlineText.jsx';
 
 export default function GlossaryModal({ open, onClose, onJumpChapter }) {
   const [query, setQuery] = useState('');
@@ -104,7 +105,7 @@ export default function GlossaryModal({ open, onClose, onJumpChapter }) {
                     <ArrowRight size={11} />
                   </button>
                 </div>
-                <p className="glossary-desc">{item.desc}</p>
+                <p className="glossary-desc"><RichInlineText text={item.desc} /></p>
               </div>
             ))
           )}

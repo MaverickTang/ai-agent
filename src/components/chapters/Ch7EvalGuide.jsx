@@ -14,15 +14,17 @@ import {
 import { FormulaDetailFold, FormulaStepCard } from '../FormulaFlow.jsx';
 import TipPrincipleList from '../TipPrincipleList.jsx';
 import ChapterQuotesCard from '../ChapterQuotesCard.jsx';
+import RichInlineText from '../RichInlineText.jsx';
 
 export default function Ch7EvalGuide() {
   const [stepP, setStepP] = useState(0.8);
   const uid = useId().replace(/:/g, '');
-  const aQ = `ch7-q-${uid}`;
   const aK = `ch7-k-${uid}`;
   const aH = `ch7-h-${uid}`;
 
   const kValues = [1, 3, 5, 10];
+  const stepPct = Math.round(stepP * 100);
+  const formatPassAtK = (val) => (val >= 99.995 ? '>99.99%' : `${val.toFixed(2)}%`);
 
   return (
     <div className="handbook-flow">
@@ -42,7 +44,7 @@ export default function Ch7EvalGuide() {
           <span className="handbook-sec-kicker mono">01 / PASS@K VS PASS^K</span>
           <h3 className="handbook-sec-title">戳破直觉的算术题：为什么 80% 成功率上线就翻车？</h3>
           <p className="handbook-sec-desc">
-            论文喜欢报 <strong>Pass@k</strong>（试 k 次中 1 次就算过，看上限）；但真实业务要求 <strong>Pass^k</strong>（连续 k 步全部成功才算通过，看下限）。
+            统一用<strong>单次任务成功率 p</strong> 和<strong>独立执行次数 k</strong> 来算两本账：论文喜欢报 <strong>Pass@k</strong>（独立试 k 次至少成功 1 次，看上限）；但真实业务要求 <strong>Pass^k</strong>（连续 k 次独立执行全部成功，看下限）。同理，若一条流水线有 k 个独立串联步骤且每步成功率均为 p，端到端成功率同样服从 p^k 悬崖。
           </p>
         </div>
 
@@ -55,24 +57,24 @@ export default function Ch7EvalGuide() {
 \text{Pass@}k &\approx 1 - (1 - p)^k \quad \text{（至少成功 1 次）} \\
 \text{Pass}^k &= p^k \quad \text{（连续 } k \text{ 次全部成功）}
 \end{aligned}`}
-          summary="这是全书最值得算明白的一道乘法题：步骤越多，每一步微小的失败概率都会被指数级放大。"
+          summary="这是全书最值得算明白的一道乘法题：k 越大，每次微小的失败概率都会被指数级放大。"
         >
-          <FormulaDetailFold title="为什么工业界常要求单步可靠性达到 99%+？" tag="算账直觉" tone="#b497f8">
+          <FormulaDetailFold title="为什么工业界常要求单次/单步可靠性达到 99%+？" tag="算账直觉" tone="#b497f8">
             <p>
-              点击下面三档按钮就能看见：当单步成功率从 80% 提到 99%，连续 5 步的端到端可靠性会从惨淡的 <strong>32.8%</strong> 跃升到稳健的 <strong>95.1%</strong>。
+              点击下面三档按钮或拖动滑块就能看见：当单次成功率 p 从 80% 提到 99%，连续 5 次全过（或 5 个独立串联步骤端到端通过）的可靠性会从惨淡的 <strong>32.8%</strong> 跃升到稳健的 <strong>95.1%</strong>。
             </p>
           </FormulaDetailFold>
         </FormulaStepCard>
 
         <div className="panel-box">
           <div className="panel-label">
-            <span>一点秒懂 · 切换单步成功率对比 Pass@k 与 Pass^k</span>
+            <span>一点秒懂 · 调节单次成功率 p 对比 Pass@k 与 Pass^k</span>
             <div className="sub-toolbar" style={{ marginBottom: 0 }}>
               {PASS_PRESETS.map((preset) => (
                 <button
                   key={preset.p}
                   type="button"
-                  className={`seg-btn ${stepP === preset.p ? 'active' : ''}`}
+                  className={`seg-btn ${Math.abs(stepP - preset.p) < 0.001 ? 'active' : ''}`}
                   onClick={() => setStepP(preset.p)}
                 >
                   {preset.label}
@@ -81,13 +83,28 @@ export default function Ch7EvalGuide() {
             </div>
           </div>
 
+          <div className="pass-slider-bar">
+            <label htmlFor="ch7-p-slider" className="mono">
+              {`单次成功率 p = ${stepPct}%`}
+            </label>
+            <input
+              id="ch7-p-slider"
+              type="range"
+              min={50}
+              max={99}
+              step={1}
+              value={stepPct}
+              onChange={(e) => setStepP(Number(e.target.value) / 100)}
+            />
+          </div>
+
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-4">
               <thead>
                 <tr>
-                  <th style={{ whiteSpace: 'nowrap' }}>连续次数 / 步数 k</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>Pass@k（能力上限）</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>Pass^k（真实可用率）</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>独立执行次数 k</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>Pass@k（能力上限）</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>Pass^k（真实可用率）</th>
                   <th>体感解读</th>
                 </tr>
               </thead>
@@ -98,9 +115,9 @@ export default function Ch7EvalGuide() {
                   const feel = powK >= 90 ? '商用稳健' : powK >= 70 ? '勉强可用，偶有翻车' : '用户频繁报错，不可直接上线';
                   return (
                     <tr key={k} className={k === 5 ? 'is-highlight' : ''}>
-                      <td className="mono" style={{ whiteSpace: 'nowrap', color: 'var(--ink)' }}>{`k = ${k}`}</td>
-                      <td className="mono" style={{ color: 'var(--q-color)', whiteSpace: 'nowrap' }}>{`${atK.toFixed(2)}%`}</td>
-                      <td className="mono" style={{ color: powK >= 90 ? 'var(--ok-color)' : powK >= 65 ? 'var(--v-color)' : 'var(--hot-color)', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                      <td className="mono col-compact" style={{ whiteSpace: 'nowrap', color: 'var(--ink)' }}>{`k = ${k}`}</td>
+                      <td className="mono col-compact" style={{ color: 'var(--q-color)', whiteSpace: 'nowrap' }}>{formatPassAtK(atK)}</td>
+                      <td className="mono col-compact" style={{ color: powK >= 90 ? 'var(--ok-color)' : powK >= 65 ? 'var(--v-color)' : 'var(--hot-color)', fontWeight: 600, whiteSpace: 'nowrap' }}>
                         {`${powK.toFixed(1)}%`}
                       </td>
                       <td>{feel}</td>
@@ -122,7 +139,7 @@ export default function Ch7EvalGuide() {
 
         <div className="table-card">
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-3">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>典型偏见</th>
@@ -134,8 +151,8 @@ export default function Ch7EvalGuide() {
                 {JUDGE_BIASES_TABLE.map((row) => (
                   <tr key={row.bias}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.bias}</td>
-                    <td>{row.symptom}</td>
-                    <td>{row.fix}</td>
+                    <td><RichInlineText text={row.symptom} /></td>
+                    <td><RichInlineText text={row.fix} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -158,9 +175,6 @@ export default function Ch7EvalGuide() {
           <div className="svg-wrap wide-scroll">
             <svg viewBox="0 0 720 144" role="img" aria-label="轨迹前缀回放：冻结前 17 步黄金前缀，在第 18 步分叉对照旧与新 Harness">
               <defs>
-                <marker id={aQ} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7ab3f8" />
-                </marker>
                 <marker id={aH} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                   <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#d4735e" />
                 </marker>
@@ -206,22 +220,22 @@ export default function Ch7EvalGuide() {
               <span className="table-card-title">消融实验示例（逐个特性开关验证）</span>
             </div>
             <div className="data-table-wrap">
-              <table className="data-table" style={{ minWidth: 340 }}>
+              <table className="data-table cols-4">
                 <thead>
                   <tr>
-                    <th style={{ whiteSpace: 'nowrap' }}>实验组</th>
+                    <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>实验组</th>
                     <th>变更</th>
-                    <th style={{ whiteSpace: 'nowrap' }}>得分</th>
+                    <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>得分</th>
                     <th>结论</th>
                   </tr>
                 </thead>
                 <tbody>
                   {ABLATION_TABLE.map((row) => (
                     <tr key={row.run} className={row.run === 'Run 2' ? 'is-highlight' : ''}>
-                      <td className="mono" style={{ whiteSpace: 'nowrap', color: 'var(--ink)' }}>{row.run}</td>
-                      <td>{row.flags}</td>
-                      <td className="mono" style={{ whiteSpace: 'nowrap' }}>{row.score}</td>
-                      <td>{row.verdict}</td>
+                      <td className="mono col-compact" style={{ whiteSpace: 'nowrap', color: 'var(--ink)' }}>{row.run}</td>
+                      <td><RichInlineText text={row.flags} /></td>
+                      <td className="mono col-compact" style={{ whiteSpace: 'nowrap' }}>{row.score}</td>
+                      <td><RichInlineText text={row.verdict} /></td>
                     </tr>
                   ))}
                 </tbody>
@@ -234,7 +248,7 @@ export default function Ch7EvalGuide() {
               <span className="table-card-title">全链路可观测必备字段（Trace）</span>
             </div>
             <div className="data-table-wrap">
-              <table className="data-table" style={{ minWidth: 320 }}>
+              <table className="data-table cols-2">
                 <thead>
                   <tr>
                     <th style={{ whiteSpace: 'nowrap' }}>字段</th>
@@ -245,7 +259,7 @@ export default function Ch7EvalGuide() {
                   {TRACE_FIELDS_TABLE.map((row) => (
                     <tr key={row.field}>
                       <td className="mono" style={{ color: 'var(--kv-color)', whiteSpace: 'nowrap', fontSize: '0.73rem' }}>{row.field}</td>
-                      <td>{row.role}</td>
+                      <td><RichInlineText text={row.role} /></td>
                     </tr>
                   ))}
                 </tbody>

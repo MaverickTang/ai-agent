@@ -1,6 +1,6 @@
 /**
  * Structured content & principle tables for Chapter 2: Context Engineering.
- * Grounded in reading_notes/02_上下文工程.md.
+ * Grounded in bojieli/ai-agent-book Ch.2.
  */
 
 export const CH2_TOC = [
@@ -52,7 +52,7 @@ export const KV_LAYOUT_CASES = {
     label: '❌ 动态时间放头部（击穿缓存）',
     hitRate: '0%（全量重算）',
     ttft: '约 2.8s / 轮',
-    costNote: '每轮都要对整段 System Prompt + 工具定义重新做 Prefill，账单直接翻 4～5 倍。',
+    costNote: '每轮都要对整段 System Prompt + 工具定义重新做 Prefill（预填充阶段），账单直接翻 4～5 倍。',
     blocks: [
       { id: 'ts', label: '当前时间 11:35:02', sub: '每秒都变!', w: 120, hit: false, tone: '#d4735e' },
       { id: 'sys', label: 'System Prompt', sub: '被迫作废重算', w: 170, hit: false, tone: '#d4735e' },

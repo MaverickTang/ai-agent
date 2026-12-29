@@ -13,6 +13,7 @@ import {
 } from '../../data/ch8Data.js';
 import TipPrincipleList from '../TipPrincipleList.jsx';
 import ChapterQuotesCard from '../ChapterQuotesCard.jsx';
+import RichInlineText from '../RichInlineText.jsx';
 
 export default function Ch8PostTrainGuide() {
   const [painId, setPainId] = useState('prompt');
@@ -42,11 +43,11 @@ export default function Ch8PostTrainGuide() {
 
         <div className="table-card">
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-5">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>阶段</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>大白话比喻</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>大白话比喻</th>
                   <th>数据形态</th>
                   <th>改变了什么？</th>
                   <th>何时需要？</th>
@@ -56,10 +57,10 @@ export default function Ch8PostTrainGuide() {
                 {TRAINING_STAGES_TABLE.map((row) => (
                   <tr key={row.stage}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.stage}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}>{row.metaphor}</td>
-                    <td>{row.data}</td>
-                    <td>{row.gain}</td>
-                    <td>{row.when}</td>
+                    <td className="col-compact" style={{ whiteSpace: 'nowrap' }}>{row.metaphor}</td>
+                    <td><RichInlineText text={row.data} /></td>
+                    <td><RichInlineText text={row.gain} /></td>
+                    <td><RichInlineText text={row.when} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -84,8 +85,8 @@ export default function Ch8PostTrainGuide() {
             ))}
           </div>
           <div className="insight-note ok">
-            <strong>推荐做法：{curPain.rec}</strong><br />
-            {curPain.why}
+            <strong>推荐做法：<RichInlineText text={curPain.rec} /></strong><br />
+            <RichInlineText text={curPain.why} />
           </div>
         </div>
       </section>
@@ -99,7 +100,7 @@ export default function Ch8PostTrainGuide() {
 
         <div className="table-card">
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-3">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>维度</th>
@@ -111,8 +112,8 @@ export default function Ch8PostTrainGuide() {
                 {SFT_VS_RL_TABLE.map((row) => (
                   <tr key={row.dim}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.dim}</td>
-                    <td>{row.sft}</td>
-                    <td>{row.rl}</td>
+                    <td><RichInlineText text={row.sft} /></td>
+                    <td><RichInlineText text={row.rl} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -126,11 +127,14 @@ export default function Ch8PostTrainGuide() {
         <div className="handbook-sec-head">
           <span className="handbook-sec-kicker mono">03 / CREDIT ASSIGNMENT & RLVP</span>
           <h3 className="handbook-sec-title">深水区两道坎：信用分配与 Reward Hacking 作弊</h3>
+          <p className="handbook-sec-desc">
+            用 <strong>RLVP（Reinforcement Learning with Verifiable Paths，可验证路径强化学习）</strong> 补齐执行过程校验，才能防住模型钻奖励漏洞。
+          </p>
         </div>
 
         <div className="table-card">
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-3">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>机制</th>
@@ -142,8 +146,8 @@ export default function Ch8PostTrainGuide() {
                 {CREDIT_TABLE.map((row) => (
                   <tr key={row.type}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.type}</td>
-                    <td>{row.how}</td>
-                    <td>{row.issue}</td>
+                    <td><RichInlineText text={row.how} /></td>
+                    <td><RichInlineText text={row.issue} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -153,7 +157,7 @@ export default function Ch8PostTrainGuide() {
 
         <div className="panel-box">
           <div className="panel-label">
-            <span>一点秒懂 · 清空测试骗满分 vs RLVP 路径约束封堵</span>
+            <span>一点秒懂 · 篡改断言骗满分 vs RLVP 路径约束封堵</span>
             <div className="sub-toolbar" style={{ marginBottom: 0 }}>
               <button type="button" className={`seg-btn ${hackMode === 'hack' ? 'active' : ''}`} onClick={() => setHackMode('hack')}>
                 ❌ 奖励漏洞作弊
@@ -165,9 +169,9 @@ export default function Ch8PostTrainGuide() {
           </div>
           <div className="agent-terminal" style={{ marginBottom: 10 }}>
             <div className="t-user">{curHack.goal}</div>
-            <div className={hackMode === 'rlvp' ? 't-ok' : 't-hot'} style={{ marginTop: 6 }}>{curHack.action}</div>
+            <div className={hackMode === 'rlvp' ? 't-ok' : 't-hot'} style={{ marginTop: 6 }}><RichInlineText text={curHack.action} /></div>
           </div>
-          <div className={`insight-note ${curHack.tone}`}>{curHack.note}</div>
+          <div className={`insight-note ${curHack.tone}`}><RichInlineText text={curHack.note} /></div>
         </div>
       </section>
 
@@ -180,7 +184,7 @@ export default function Ch8PostTrainGuide() {
 
         <div className="table-card">
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-3">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>工程顽疾</th>
@@ -192,8 +196,8 @@ export default function Ch8PostTrainGuide() {
                 {HARDENING_CASES_TABLE.map((row) => (
                   <tr key={row.issue}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.issue}</td>
-                    <td>{row.rootCause}</td>
-                    <td>{row.fix}</td>
+                    <td><RichInlineText text={row.rootCause} /></td>
+                    <td><RichInlineText text={row.fix} /></td>
                   </tr>
                 ))}
               </tbody>

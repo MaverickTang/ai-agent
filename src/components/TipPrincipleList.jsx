@@ -1,4 +1,5 @@
 import { Lightbulb, Sparkles, XCircle, CheckCircle2 } from 'lucide-react';
+import RichInlineText from './RichInlineText.jsx';
 
 export default function TipPrincipleList({ title = '立刻能用的实战技巧 × 背后原理', tips = [] }) {
   if (!tips.length) return null;
@@ -15,7 +16,7 @@ export default function TipPrincipleList({ title = '立刻能用的实战技巧 
           <article key={tip.title} className="tip-card">
             <header className="tip-card-head">
               <span className="tip-num mono">{String(idx + 1).padStart(2, '0')}</span>
-              <h4 className="tip-title">{tip.title}</h4>
+              <h4 className="tip-title"><RichInlineText text={tip.title} /></h4>
               {tip.tag && <span className="tip-tag mono">{tip.tag}</span>}
             </header>
 
@@ -23,21 +24,21 @@ export default function TipPrincipleList({ title = '立刻能用的实战技巧 
               <span className="tip-row-label">
                 <XCircle size={13} /> 常见踩坑
               </span>
-              <p>{tip.bad}</p>
+              <p><RichInlineText text={tip.bad} /></p>
             </div>
 
             <div className="tip-row good">
               <span className="tip-row-label">
                 <CheckCircle2 size={13} /> 实用技巧
               </span>
-              <p>{tip.good}</p>
+              <p><RichInlineText text={tip.good} /></p>
             </div>
 
             <div className="tip-row why">
               <span className="tip-row-label">
                 <Lightbulb size={13} /> 背后原理
               </span>
-              <p>{tip.why}</p>
+              <p><RichInlineText text={tip.why} /></p>
             </div>
           </article>
         ))}

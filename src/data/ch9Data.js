@@ -1,6 +1,6 @@
 /**
  * Structured content & principle tables for Chapter 9: Continual Evolution.
- * Grounded in reading_notes/09_Agent的持续进化.md.
+ * Grounded in bojieli/ai-agent-book Ch.9.
  */
 
 export const CH9_TOC = [
@@ -57,7 +57,7 @@ export const EVOLUTION_LEVELS_TABLE = [
   {
     id: 'weights',
     level: '第 4 级 · 沉淀为参数',
-    form: 'LoRA / 全量微调权重',
+    form: 'LoRA（Low-Rank Adaptation，低秩适配微调） / 全量微调权重',
     speed: '天 / 周级生效',
     rollback: '高（依赖全量评测集）',
     bestFor: '难以言传的深层风格、高阶符号推理与本能',
@@ -108,7 +108,7 @@ export const CH9_TIPS = [
     tag: '高频神技',
     bad: '你说“帮我写个调研报告”，Agent 立刻闷头狂写 8000 字，结果方向全偏。',
     good: '沉淀一条《需求澄清 Skill》：目标边界模糊时禁止直接开工，先列出 3 个维度选择题等你拍板。',
-    why: '在起点花 10 秒对齐目标，胜过在终点返工重来 1 小时；这就是最高 ROI 的元能力沉淀。',
+    why: '在起点花 10 秒对齐目标，胜过在终点返工重来 1 小时；这就是最高 ROI（投入产出比）的元能力沉淀。',
   },
   {
     title: '严禁 Agent 在线热改自己的核心规则，必须过“回归守门员”',

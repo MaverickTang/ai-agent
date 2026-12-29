@@ -11,6 +11,7 @@ import {
 } from '../../data/ch5Data.js';
 import TipPrincipleList from '../TipPrincipleList.jsx';
 import ChapterQuotesCard from '../ChapterQuotesCard.jsx';
+import RichInlineText from '../RichInlineText.jsx';
 
 export default function Ch5CodingGuide() {
   const [editMode, setEditMode] = useState('replace');
@@ -48,7 +49,7 @@ export default function Ch5CodingGuide() {
             <span className="table-card-title">核心对照表 · 堆砌专用 API vs 代码 + 文件系统</span>
           </div>
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-3">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>对比维度</th>
@@ -60,8 +61,8 @@ export default function Ch5CodingGuide() {
                 {API_VS_CODE_TABLE.map((row) => (
                   <tr key={row.dim}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.dim}</td>
-                    <td>{row.api}</td>
-                    <td>{row.code}</td>
+                    <td><RichInlineText text={row.api} /></td>
+                    <td><RichInlineText text={row.code} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -79,22 +80,22 @@ export default function Ch5CodingGuide() {
 
         <div className="table-card">
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-4">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>编辑流派</th>
                   <th>做法</th>
                   <th>典型翻车风险</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>工程建议</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>工程建议</th>
                 </tr>
               </thead>
               <tbody>
                 {EDIT_MODES_TABLE.map((row) => (
                   <tr key={row.mode}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.mode}</td>
-                    <td>{row.how}</td>
-                    <td>{row.risk}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}>{row.verdict}</td>
+                    <td><RichInlineText text={row.how} /></td>
+                    <td><RichInlineText text={row.risk} /></td>
+                    <td className="col-compact" style={{ whiteSpace: 'nowrap' }}>{row.verdict}</td>
                   </tr>
                 ))}
               </tbody>

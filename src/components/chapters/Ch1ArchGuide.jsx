@@ -19,12 +19,14 @@ import { FormulaBridge, FormulaDetailFold, FormulaStepCard } from '../FormulaFlo
 import TipPrincipleList from '../TipPrincipleList.jsx';
 import ChapterQuotesCard from '../ChapterQuotesCard.jsx';
 import OrchScenarioFlowSvg from './OrchScenarioFlowSvg.jsx';
+import RichInlineText from '../RichInlineText.jsx';
 
 export default function Ch1ArchGuide() {
   const [mode, setMode] = useState('agent');
   const [fileIdx, setFileIdx] = useState(0);
   const [caseId, setCaseId] = useState('rmrf');
   const [orchFilter, setOrchFilter] = useState('all');
+  const [orchView, setOrchView] = useState('row'); // 'scenario' | 'row'
   const [activeOrchId, setActiveOrchId] = useState('hybrid');
 
   const uid = useId().replace(/:/g, '');
@@ -40,11 +42,17 @@ export default function Ch1ArchGuide() {
 
   const handleOrchFilter = (nextFilter) => {
     setOrchFilter(nextFilter);
+    setOrchView(nextFilter === 'all' ? 'row' : 'scenario');
     if (nextFilter === 'all') return;
     const matched = ORCHESTRATION_TABLE.filter((row) => row.tags.includes(nextFilter));
     if (matched.length && !matched.some((row) => row.id === activeOrchId)) {
       setActiveOrchId(matched[0].id);
     }
+  };
+
+  const handleSelectOrchRow = (rowId) => {
+    setActiveOrchId(rowId);
+    setOrchView('row');
   };
 
   return (
@@ -95,7 +103,7 @@ export default function Ch1ArchGuide() {
             <span className="table-card-title">核心对照表 · Agent 三要素与强化学习边界映射</span>
           </div>
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-4">
               <thead>
                 <tr>
                   <th>Agent 边界内组件</th>
@@ -109,8 +117,8 @@ export default function Ch1ArchGuide() {
                   <tr key={row.part}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.part}</td>
                     <td className="mono" style={{ whiteSpace: 'nowrap' }}>{row.rl}</td>
-                    <td>{row.role}</td>
-                    <td>{row.boundary}</td>
+                    <td><RichInlineText text={row.role} /></td>
+                    <td><RichInlineText text={row.boundary} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -241,12 +249,12 @@ export default function Ch1ArchGuide() {
             <span className="table-card-title">核心对照表 · 想让 Agent 越用越好，应该改哪一层？</span>
           </div>
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-5">
               <thead>
                 <tr>
                   <th>能力更新层级</th>
                   <th>修改位置</th>
-                  <th>留存时间</th>
+                  <th className="col-compact">留存时间</th>
                   <th>成本 / 可审计性</th>
                   <th>典型做法</th>
                 </tr>
@@ -255,10 +263,10 @@ export default function Ch1ArchGuide() {
                 {UPDATE_TIERS_TABLE.map((row) => (
                   <tr key={row.tier}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.tier}</td>
-                    <td>{row.where}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}>{row.retention}</td>
-                    <td>{`${row.cost} / ${row.audit}`}</td>
-                    <td>{row.example}</td>
+                    <td><RichInlineText text={row.where} /></td>
+                    <td className="col-compact" style={{ whiteSpace: 'nowrap' }}>{row.retention}</td>
+                    <td><RichInlineText text={`${row.cost} / ${row.audit}`} /></td>
+                    <td><RichInlineText text={row.example} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -302,7 +310,7 @@ export default function Ch1ArchGuide() {
             <span className="table-card-title">核心对照表 · Harness 五要素分工与工程做法</span>
           </div>
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-4">
               <thead>
                 <tr>
                   <th>马具组件</th>
@@ -315,9 +323,9 @@ export default function Ch1ArchGuide() {
                 {HARNESS_PILLARS_TABLE.map((row) => (
                   <tr key={row.pillar}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.pillar}</td>
-                    <td>{row.role}</td>
-                    <td>{row.why}</td>
-                    <td>{row.practice}</td>
+                    <td><RichInlineText text={row.role} /></td>
+                    <td><RichInlineText text={row.why} /></td>
+                    <td><RichInlineText text={row.practice} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -392,13 +400,13 @@ export default function Ch1ArchGuide() {
           </div>
 
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-6">
               <thead>
                 <tr>
                   <th>编排模式</th>
-                  <th>类型</th>
+                  <th className="col-compact">类型</th>
                   <th>怎么跑？</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>确定性</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>确定性</th>
                   <th>最适合什么场景？</th>
                   <th>踩坑提醒</th>
                 </tr>
@@ -406,7 +414,7 @@ export default function Ch1ArchGuide() {
               <tbody>
                 {ORCHESTRATION_TABLE.map((row) => {
                   const matched = orchFilter === 'all' || row.tags.includes(orchFilter);
-                  const isSelected = row.id === curOrch.id;
+                  const isSelected = (orchFilter === 'all' || orchView === 'row') && row.id === curOrch.id;
                   const cls = [
                     'is-clickable',
                     isSelected ? 'is-selected' : '',
@@ -417,11 +425,11 @@ export default function Ch1ArchGuide() {
                     <tr
                       key={row.id}
                       className={cls}
-                      onClick={() => setActiveOrchId(row.id)}
+                      onClick={() => handleSelectOrchRow(row.id)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          setActiveOrchId(row.id);
+                          handleSelectOrchRow(row.id);
                         }
                       }}
                       tabIndex={0}
@@ -431,11 +439,11 @@ export default function Ch1ArchGuide() {
                         {isSelected ? '▸ ' : ''}
                         {row.name}
                       </td>
-                      <td><span className={`kind-pill ${pillCls}`}>{row.kind}</span></td>
-                      <td>{row.mechanism}</td>
-                      <td style={{ whiteSpace: 'nowrap' }}>{row.certainty}</td>
-                      <td>{row.bestFor}</td>
-                      <td>{row.watchOut}</td>
+                      <td className="col-compact"><span className={`kind-pill ${pillCls}`}>{row.kind}</span></td>
+                      <td><RichInlineText text={row.mechanism} /></td>
+                      <td className="col-compact" style={{ whiteSpace: 'nowrap' }}>{row.certainty}</td>
+                      <td><RichInlineText text={row.bestFor} /></td>
+                      <td><RichInlineText text={row.watchOut} /></td>
                     </tr>
                   );
                 })}
@@ -443,8 +451,8 @@ export default function Ch1ArchGuide() {
             </table>
           </div>
 
-          {/* Synchronized Case Panel: row-level card in "all", visual flowchart + base prompt in the 3 scenario filters */}
-          {orchFilter !== 'all' && ORCHESTRATION_SCENARIO_CASES[orchFilter] ? (
+          {/* Synchronized Case Panel: scenario flowchart in filter mode until user clicks a table row */}
+          {orchFilter !== 'all' && orchView === 'scenario' && ORCHESTRATION_SCENARIO_CASES[orchFilter] ? (
             (() => {
               const sc = ORCHESTRATION_SCENARIO_CASES[orchFilter];
               return (
@@ -475,17 +483,32 @@ export default function Ch1ArchGuide() {
                     <strong>为什么这样编排：</strong>
                     <span>{sc.why}</span>
                   </div>
+
+                  <div className="orch-hint-bar mono">
+                    提示：点击上方表格任意一行（或任意模式胶囊）可切看该模式的同步案例。
+                  </div>
                 </div>
               );
             })()
           ) : (
             <div className="orch-case-box" aria-live="polite">
               <div className="orch-case-head">
-                <div className="orch-case-title-wrap">
-                  <span className="mono orch-case-kicker">{`同步案例 · ${curOrch.example.flowType}`}</span>
-                  <h4 className="orch-case-title">
-                    {`${curOrch.name}：${curOrch.example.title}`}
-                  </h4>
+                <div className="orch-case-head-row">
+                  <div className="orch-case-title-wrap">
+                    <span className="mono orch-case-kicker">{`同步案例 · ${curOrch.example.flowType}`}</span>
+                    <h4 className="orch-case-title">
+                      {`${curOrch.name}：${curOrch.example.title}`}
+                    </h4>
+                  </div>
+                  {orchFilter !== 'all' && ORCHESTRATION_SCENARIO_CASES[orchFilter] && (
+                    <button
+                      type="button"
+                      className="ctrl-btn"
+                      onClick={() => setOrchView('scenario')}
+                    >
+                      ← 返回当前场景流程图
+                    </button>
+                  )}
                 </div>
                 <div className="orch-case-pills">
                   {visibleOrchRows.map((row) => (
@@ -493,7 +516,7 @@ export default function Ch1ArchGuide() {
                       key={row.id}
                       type="button"
                       className={`file-chip ${row.id === curOrch.id ? 'active' : ''}`}
-                      onClick={() => setActiveOrchId(row.id)}
+                      onClick={() => handleSelectOrchRow(row.id)}
                     >
                       {row.name.replace('（生产首选）', '')}
                     </button>

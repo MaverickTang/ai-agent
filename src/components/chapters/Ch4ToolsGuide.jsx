@@ -14,6 +14,7 @@ import {
 import { FormulaDetailFold, FormulaStepCard } from '../FormulaFlow.jsx';
 import TipPrincipleList from '../TipPrincipleList.jsx';
 import ChapterQuotesCard from '../ChapterQuotesCard.jsx';
+import RichInlineText from '../RichInlineText.jsx';
 
 export default function Ch4ToolsGuide() {
   const [docMode, setDocMode] = useState('good');
@@ -73,11 +74,11 @@ export default function Ch4ToolsGuide() {
           </div>
 
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-4">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>工具分类</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>环境副作用</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>环境副作用</th>
                   <th>典型例子</th>
                   <th>推荐治理策略</th>
                 </tr>
@@ -86,9 +87,9 @@ export default function Ch4ToolsGuide() {
                 {TOOL_CATEGORIES_TABLE.map((row) => (
                   <tr key={row.cat}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.cat}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}>{row.effect}</td>
+                    <td className="col-compact" style={{ whiteSpace: 'nowrap' }}>{row.effect}</td>
                     <td className="mono" style={{ fontSize: '0.74rem' }}>{row.examples}</td>
-                    <td>{row.policy}</td>
+                    <td><RichInlineText text={row.policy} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -109,7 +110,7 @@ export default function Ch4ToolsGuide() {
 
         <div className="table-card">
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-5">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>表达形态</th>
@@ -123,10 +124,10 @@ export default function Ch4ToolsGuide() {
                 {TOOL_FORMS_TABLE.map((row) => (
                   <tr key={row.form}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.form}</td>
-                    <td>{row.how}</td>
-                    <td>{row.pros}</td>
-                    <td>{row.cons}</td>
-                    <td>{row.bestFor}</td>
+                    <td><RichInlineText text={row.how} /></td>
+                    <td><RichInlineText text={row.pros} /></td>
+                    <td><RichInlineText text={row.cons} /></td>
+                    <td><RichInlineText text={row.bestFor} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -225,11 +226,11 @@ export default function Ch4ToolsGuide() {
           </div>
 
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-4">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>MCP 原语</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>性质</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>性质</th>
                   <th>典型例子</th>
                   <th>价值</th>
                 </tr>
@@ -238,9 +239,9 @@ export default function Ch4ToolsGuide() {
                 {MCP_PRIMITIVES_TABLE.map((row) => (
                   <tr key={row.primitive}>
                     <td className="mono" style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.primitive}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}>{row.nature}</td>
-                    <td>{row.examples}</td>
-                    <td>{row.benefit}</td>
+                    <td className="col-compact" style={{ whiteSpace: 'nowrap' }}>{row.nature}</td>
+                    <td><RichInlineText text={row.examples} /></td>
+                    <td><RichInlineText text={row.benefit} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -314,9 +315,9 @@ export default function Ch4ToolsGuide() {
           </div>
 
           <div className="insight-note">
-            <strong>{curExp.label}：</strong>{curExp.summary}<br />
-            <strong style={{ color: 'var(--ok-color)' }}>优点：</strong>{curExp.pros}
-            <strong style={{ color: 'var(--hot-color)', marginLeft: 10 }}>注意：</strong>{curExp.cons}
+            <strong>{curExp.label}：</strong><RichInlineText text={curExp.summary} /><br />
+            <strong style={{ color: 'var(--ok-color)' }}>优点：</strong><RichInlineText text={curExp.pros} />
+            <strong style={{ color: 'var(--hot-color)', marginLeft: 10 }}>注意：</strong><RichInlineText text={curExp.cons} />
           </div>
         </div>
       </section>
@@ -330,22 +331,22 @@ export default function Ch4ToolsGuide() {
 
         <div className="table-card">
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-4">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>权限级别</th>
                   <th>包含动作</th>
                   <th>隔离 / 约束方式</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>人工确认</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>人工确认</th>
                 </tr>
               </thead>
               <tbody>
                 {PERMISSION_LEVELS_TABLE.map((row) => (
                   <tr key={row.level}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.level}</td>
-                    <td>{row.actions}</td>
-                    <td>{row.control}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}>{row.confirm}</td>
+                    <td><RichInlineText text={row.actions} /></td>
+                    <td><RichInlineText text={row.control} /></td>
+                    <td className="col-compact" style={{ whiteSpace: 'nowrap' }}>{row.confirm}</td>
                   </tr>
                 ))}
               </tbody>

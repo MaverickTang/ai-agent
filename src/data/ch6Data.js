@@ -1,6 +1,6 @@
 /**
  * Structured content & principle tables for Chapter 6: Expanding Observation & Action Spaces.
- * Grounded in reading_notes/06_观察与动作空间扩展.md.
+ * Grounded in bojieli/ai-agent-book Ch.6.
  */
 
 export const CH6_TOC = [
@@ -86,7 +86,7 @@ export const EMBODIED_LAYERS_TABLE = [
   },
   {
     layer: '底层电机控制',
-    model: 'PD / 伺服控制器',
+    model: 'PD（Proportional-Derivative，比例-微分）伺服控制器',
     freq: '100 Hz+',
     job: '高频平滑执行关节轨迹跟踪与力度反馈，防止抖动撞坏物体',
   },

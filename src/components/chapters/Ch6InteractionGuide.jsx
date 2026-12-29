@@ -11,6 +11,7 @@ import {
 } from '../../data/ch6Data.js';
 import TipPrincipleList from '../TipPrincipleList.jsx';
 import ChapterQuotesCard from '../ChapterQuotesCard.jsx';
+import RichInlineText from '../RichInlineText.jsx';
 
 export default function Ch6InteractionGuide() {
   const [somOn, setSomOn] = useState(true);
@@ -67,7 +68,7 @@ export default function Ch6InteractionGuide() {
           </div>
 
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-3">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>对比维度</th>
@@ -79,8 +80,8 @@ export default function Ch6InteractionGuide() {
                 {SYNC_VS_ASYNC_TABLE.map((row) => (
                   <tr key={row.dim}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.dim}</td>
-                    <td>{row.sync}</td>
-                    <td>{row.async}</td>
+                    <td><RichInlineText text={row.sync} /></td>
+                    <td><RichInlineText text={row.async} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -94,6 +95,9 @@ export default function Ch6InteractionGuide() {
         <div className="handbook-sec-head">
           <span className="handbook-sec-kicker mono">02 / FULL-DUPLEX VOICE & DUAL SYSTEM</span>
           <h3 className="handbook-sec-title">语音交互三代演进：快慢思考分离才能既敏捷又深思</h3>
+          <p className="handbook-sec-desc">
+            传统级联管道依次串起 <strong>ASR（Automatic Speech Recognition，自动语音识别）</strong>、大模型与 <strong>TTS（Text-to-Speech，文本转语音）</strong>；要做到随时插话打断，还得靠 <strong>VAD（Voice Activity Detection，语音活动检测）</strong> 实时判定用户何时开口。
+          </p>
         </div>
 
         <div className="table-card">
@@ -101,12 +105,12 @@ export default function Ch6InteractionGuide() {
             <span className="table-card-title">核心对照表 · 三种语音交互范式</span>
           </div>
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-5">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>交互范式</th>
                   <th>技术管道</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>典型延迟</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>典型延迟</th>
                   <th>优点</th>
                   <th>局限</th>
                 </tr>
@@ -116,9 +120,9 @@ export default function Ch6InteractionGuide() {
                   <tr key={row.paradigm}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.paradigm}</td>
                     <td className="mono" style={{ fontSize: '0.74rem' }}>{row.pipeline}</td>
-                    <td className="mono" style={{ whiteSpace: 'nowrap', color: 'var(--kv-color)' }}>{row.latency}</td>
-                    <td>{row.pros}</td>
-                    <td>{row.cons}</td>
+                    <td className="mono col-compact" style={{ whiteSpace: 'nowrap', color: 'var(--kv-color)' }}>{row.latency}</td>
+                    <td><RichInlineText text={row.pros} /></td>
+                    <td><RichInlineText text={row.cons} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -201,8 +205,8 @@ export default function Ch6InteractionGuide() {
                 </g>
               ) : (
                 <g>
-                  <circle cx="336" cy="91" r="7" fill="rgba(212,115,94,0.35)" stroke="#d4735e" strokeWidth="1.8" />
-                  <text x="336" y="109" textAnchor="middle" fontSize="8.3" fill="#d4735e">点击偏到空白处!</text>
+                  <circle cx="385" cy="49" r="5.5" fill="rgba(212,115,94,0.35)" stroke="#d4735e" strokeWidth="1.8" />
+                  <text x="373" y="52" textAnchor="end" fontSize="8.4" fill="#d4735e">点击偏到空白处!</text>
                 </g>
               )}
 
@@ -229,20 +233,20 @@ export default function Ch6InteractionGuide() {
       <section className="handbook-section" id="ch6-s4">
         <div className="handbook-sec-head">
           <span className="handbook-sec-kicker mono">04 / EMBODIED AI & VLA</span>
-          <h3 className="handbook-sec-title">走出屏幕：具身智能三层控制与 Sim-to-Real</h3>
+          <h3 className="handbook-sec-title">走出屏幕：具身智能三层控制与 Sim-to-Real（仿真到真机迁移）</h3>
           <p className="handbook-sec-desc">
-            真实物理世界试错成本极高，机器人通常在物理仿真器（Isaac Sim / MuJoCo）里大规模练好并做领域随机化，再按三层频率分工落地真机。
+            真实物理世界试错成本极高，机器人通常在物理仿真器（Isaac Sim / MuJoCo）里大规模练好并做<strong>领域随机化（Domain Randomization，在仿真中随机扰动摩擦、光照与物理参数以增强真机泛化）</strong>，再按三层频率分工落地真机。
           </p>
         </div>
 
         <div className="table-card">
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-4">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>控制层级</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>核心组件</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>运行频率</th>
+                  <th>核心组件</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>运行频率</th>
                   <th>职责</th>
                 </tr>
               </thead>
@@ -250,9 +254,9 @@ export default function Ch6InteractionGuide() {
                 {EMBODIED_LAYERS_TABLE.map((row) => (
                   <tr key={row.layer}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.layer}</td>
-                    <td className="mono" style={{ fontSize: '0.75rem', whiteSpace: 'nowrap' }}>{row.model}</td>
-                    <td className="mono" style={{ color: 'var(--v-color)', whiteSpace: 'nowrap' }}>{row.freq}</td>
-                    <td>{row.job}</td>
+                    <td className="mono" style={{ fontSize: '0.75rem' }}>{row.model}</td>
+                    <td className="mono col-compact" style={{ color: 'var(--v-color)', whiteSpace: 'nowrap' }}>{row.freq}</td>
+                    <td><RichInlineText text={row.job} /></td>
                   </tr>
                 ))}
               </tbody>

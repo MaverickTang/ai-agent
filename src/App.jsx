@@ -5,7 +5,7 @@ import { GlobalPipelineMap } from './components/PipelineMap.jsx';
 import ChapterQuiz from './components/ChapterQuiz.jsx';
 import GlossaryModal from './components/GlossaryModal.jsx';
 import PracticeBridgeCard from './components/PracticeBridgeCard.jsx';
-import UpcomingChapterCard from './components/UpcomingChapterCard.jsx';
+import RichInlineText from './components/RichInlineText.jsx';
 import Ch1ArchGuide from './components/chapters/Ch1ArchGuide.jsx';
 import Ch2ContextGuide from './components/chapters/Ch2ContextGuide.jsx';
 import Ch3MemoryGuide from './components/chapters/Ch3MemoryGuide.jsx';
@@ -30,14 +30,43 @@ function readCompleted() {
   }
 }
 
+function parseHash(rawHash) {
+  const clean = (rawHash || '').replace(/^#/, '');
+  const match = clean.match(/^(ch\d+)(?:-s\d+)?$/);
+  if (match && CHAPTER_MAP[match[1]]) {
+    return { chId: match[1], fullHash: clean };
+  }
+  return { chId: null, fullHash: '' };
+}
+
 function readInitialChapter() {
   try {
-    const hash = window.location.hash.replace('#', '');
-    if (hash && CHAPTER_MAP[hash]) return hash;
+    const { chId } = parseHash(window.location.hash);
+    if (chId) return chId;
   } catch {
     // ignore
   }
   return 'ch1';
+}
+
+function scrollToHashTarget(fullHash, chId, behavior = 'smooth') {
+  const isSubsection = /-s\d+$/.test(fullHash);
+  const targetId = isSubsection
+    ? fullHash
+    : chId && chId !== 'ch1'
+      ? 'chapter-focus-anchor'
+      : null;
+  if (!targetId) return;
+  const runScroll = () => {
+    const el = document.getElementById(targetId);
+    if (el) el.scrollIntoView({ behavior, block: 'start' });
+  };
+  requestAnimationFrame(() => {
+    requestAnimationFrame(runScroll);
+  });
+  if (behavior === 'auto') {
+    window.setTimeout(runScroll, 80);
+  }
 }
 
 export default function App() {
@@ -49,16 +78,40 @@ export default function App() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(COMPLETED_STORAGE_KEY, JSON.stringify(completed));
+      const nextRaw = JSON.stringify(completed);
+      if (window.localStorage.getItem(COMPLETED_STORAGE_KEY) !== nextRaw) {
+        window.localStorage.setItem(COMPLETED_STORAGE_KEY, nextRaw);
+      }
     } catch {
       // ignore
     }
   }, [completed]);
 
   useEffect(() => {
+    const onStorage = (e) => {
+      if (e.key === COMPLETED_STORAGE_KEY || e.key === null) {
+        setCompleted(readCompleted());
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  useEffect(() => {
+    try {
+      const { chId, fullHash } = parseHash(window.location.hash);
+      if (chId) scrollToHashTarget(fullHash, chId, 'auto');
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  useEffect(() => {
     const onHashChange = () => {
-      const hash = window.location.hash.replace('#', '');
-      if (hash && CHAPTER_MAP[hash]) setActiveChId(hash);
+      const { chId, fullHash } = parseHash(window.location.hash);
+      if (!chId) return;
+      setActiveChId(chId);
+      scrollToHashTarget(fullHash, chId, 'smooth');
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -137,31 +190,21 @@ export default function App() {
         </div>
       </header>
 
-      <nav className="mobile-nav" aria-label="章节导航">
-        <button type="button" className="mobile-pill" onClick={() => setGlossaryOpen(true)}>
-          <BookMarked size={13} />
-          <span>术语</span>
-        </button>
-        <button
-          type="button"
-          className={`mobile-pill ${mapExpanded ? 'active' : ''}`}
-          onClick={() => setMapExpanded((v) => !v)}
-        >
-          <Map size={13} />
-          <span>地图</span>
-        </button>
-        {CHAPTERS.map((ch) => (
-          <button
-            key={ch.id}
-            type="button"
-            className={`mobile-pill ${activeChId === ch.id ? 'active' : ''} ${ch.status === 'live' ? 'is-live-pill' : ''}`}
-            onClick={() => jumpToChapter(ch.id)}
-          >
-            <span className="mono">{ch.id.replace('ch', '').padStart(2, '0')}</span>
-            <span>{ch.short}</span>
-          </button>
-        ))}
-      </nav>
+      <div className="mobile-nav-wrap">
+        <nav className="mobile-nav" aria-label="章节导航">
+          {CHAPTERS.map((ch) => (
+            <button
+              key={ch.id}
+              type="button"
+              className={`mobile-pill ${activeChId === ch.id ? 'active' : ''} ${ch.status === 'live' ? 'is-live-pill' : ''}`}
+              onClick={() => jumpToChapter(ch.id)}
+            >
+              <span className="mono">{ch.id.replace('ch', '').padStart(2, '0')}</span>
+              <span>{ch.short}</span>
+            </button>
+          ))}
+        </nav>
+      </div>
 
       <div className="main-layout">
         <aside className="sidebar" aria-label="学习路线">
@@ -250,7 +293,7 @@ export default function App() {
               <div className="chapter-head-left">
                 <span className="chapter-code mono">{activeCh.code}</span>
                 <h2 className="chapter-title">{`${activeCh.num} · ${activeCh.title}`}</h2>
-                <p className="chapter-lead">{activeCh.lead}</p>
+                <p className="chapter-lead"><RichInlineText text={activeCh.lead} /></p>
               </div>
               {activeCh.status === 'live' && (
                 <button
@@ -267,7 +310,7 @@ export default function App() {
             {activeCh.analogy && activeCh.status === 'live' && (
               <div className="analogy-bar">
                 <strong>生活直觉：</strong>
-                <span>{activeCh.analogy}</span>
+                <span><RichInlineText text={activeCh.analogy} /></span>
               </div>
             )}
 
@@ -289,10 +332,8 @@ export default function App() {
               <Ch8PostTrainGuide />
             ) : activeCh.id === 'ch9' ? (
               <Ch9EvolutionGuide />
-            ) : activeCh.id === 'ch10' ? (
-              <Ch10MultiAgentGuide />
             ) : (
-              <UpcomingChapterCard chapter={activeCh} onJumpChapter={jumpToChapter} />
+              <Ch10MultiAgentGuide />
             )}
 
             <PracticeBridgeCard chapterTitle={activeCh.short} bridge={activeCh.practiceBridge} />
@@ -303,7 +344,11 @@ export default function App() {
 
             <nav className="infra-chapter-pager" aria-label="上一章与下一章">
               {prevCh ? (
-                <button type="button" className="pager-btn" onClick={() => jumpToChapter(prevCh.id)}>
+                <button
+                  type="button"
+                  className={`pager-btn ${!nextCh ? 'is-solo' : ''}`}
+                  onClick={() => jumpToChapter(prevCh.id)}
+                >
                   <ArrowLeft size={15} />
                   <span className="pager-btn-meta">
                     <span className="mono pager-dir">上一章</span>
@@ -315,7 +360,11 @@ export default function App() {
               )}
 
               {nextCh ? (
-                <button type="button" className="pager-btn is-next" onClick={() => jumpToChapter(nextCh.id)}>
+                <button
+                  type="button"
+                  className={`pager-btn is-next ${!prevCh ? 'is-solo' : ''}`}
+                  onClick={() => jumpToChapter(nextCh.id)}
+                >
                   <span className="pager-btn-meta" style={{ textAlign: 'right' }}>
                     <span className="mono pager-dir">下一章</span>
                     <span className="pager-name">{`${nextCh.num} · ${nextCh.short}`}</span>

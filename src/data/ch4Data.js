@@ -1,6 +1,6 @@
 /**
  * Structured content & principle tables for Chapter 4: Tool Design & MCP.
- * Grounded in reading_notes/04_工具设计与管理.md.
+ * Grounded in bojieli/ai-agent-book Ch.4.
  */
 
 export const CH4_TOC = [

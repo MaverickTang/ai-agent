@@ -1,6 +1,6 @@
 /**
  * Structured content & principle tables for Chapter 10: Multi-Agent Collaboration & Finale.
- * Grounded in reading_notes/10_多Agent协作与Agent社会.md and 00_知识地图与两大核心问题实战指南.md.
+ * Grounded in bojieli/ai-agent-book Ch.10.
  */
 
 export const CH10_TOC = [
@@ -69,6 +69,7 @@ export const SIX_FAILURES_TABLE = [
     symptom: '两个 Worker 同时改同一个文件，后写的直接覆盖先写的成果',
     fix: '一人一独立工作目录，或引入文件读写锁 / Git 分支隔离合并',
     scene: 'Writer A 刚补完 Method 公式，Writer B 拿着旧版本保存润色，公式瞬间蒸发。',
+    guardSnippet: '每个子 Agent 分配独立 `git worktree` / 分支（如 `worker/method`、`worker/polish`），主节点统一 `git merge --no-ff`；冲突时禁止自动覆写，交人工或仲裁节点解决。',
   },
   {
     id: 'cascade',
@@ -76,6 +77,7 @@ export const SIX_FAILURES_TABLE = [
     symptom: '上游抽错 1 个数据，下游基于假前提脑补整套推导还互相点头',
     fix: '每个阶段交接处必须挂确定性断言校验（如校验数值源与引用键）',
     scene: '文献员虚构了 92.3% 指标，写手据此夸大创新点，审稿员被带偏没核对原表。',
+    guardSnippet: '交接 JSON 强制携带 `source_file` + `line_range` 字段；进入下游前先跑校验脚本 `assert claim.value in read_lines(source_file, line_range)`，验不过直接打回上游。',
   },
   {
     id: 'collapse',
@@ -83,6 +85,7 @@ export const SIX_FAILURES_TABLE = [
     symptom: '全用同一家底座模型聊几轮后坍缩成一模一样的口吻与观点',
     fix: '混用异构模型（Claude + GPT + DeepSeek），或注入截然相反的审查立场',
     scene: '3 个“不同人格”的审稿人说着差不多的客套话，漏掉了同一处致命盲区。',
+    guardSnippet: '审核员配置独立 `model_family`（与提议者不同厂商），并在系统提示里锁定反向 KPI：“你的任务是寻找能让本方案失败的反例，给出 0 条质疑视为未完成。”',
   },
   {
     id: 'buck',
@@ -90,6 +93,7 @@ export const SIX_FAILURES_TABLE = [
     symptom: 'Agent A 推给 B“你去查参数”，B 又推回 A“我没权限”，空转烧钱',
     fix: '设立全局 Watchdog（看门狗）与主管仲裁，重复无进展立刻停机上报',
     scene: '双方礼貌来回转发 14 轮，一行代码没改却刷爆 API 额度。',
+    guardSnippet: '全局配置 `max_handoffs=3` 与 `stall_detector`：若连续 2 轮产物文件 `sha256` 无变化或出现相同 handoff 对，立即强制挂起并把双方阻塞原因上报人类。',
   },
   {
     id: 'recursion',
@@ -97,6 +101,7 @@ export const SIX_FAILURES_TABLE = [
     symptom: '子 Agent 遇困难派生 3 个孙 Agent，孙再派曾孙，账单指数炸裂',
     fix: '硬性限制最大派生深度（Max Depth ≤ 2）与全局总 Token 预算',
     scene: '一个小任务 3 分钟内裂变出几十个并行会话，瞬间打满配额。',
+    guardSnippet: '在工具路由层硬编码：`if current_depth >= 2: deny("invoke_subagent")`，同时绑定共享账本 `max_total_tokens=200_000`、`max_concurrency=4`，触顶立刻熔断。',
   },
   {
     id: 'surrender',
@@ -104,6 +109,7 @@ export const SIX_FAILURES_TABLE = [
     symptom: '下游审核面对上游几万字报告懒得细看，草率回“方案很好，同意”',
     fix: '精简交接摘要，并强制审核员指出至少 2 处具体不足方可放行',
     scene: '独立审核彻底沦为盖章机器，群体智能退化成了群体平庸。',
+    guardSnippet: '交接物限制在 1 页结构化摘要 + `git diff`；要求审核返回严格 JSON：`{"issues": [≥2 条含文件/行号的具体问题], "verdict": "REVISE|APPROVE"}`，少于 2 条由 Harness 自动打回重审。',
   },
 ];
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronRight, MessageSquareQuote } from 'lucide-react';
+import RichInlineText from './RichInlineText.jsx';
 
 export default function ChapterQuotesCard({ quotes = [], thinking = null }) {
   const [open, setOpen] = useState(false);
@@ -17,7 +18,7 @@ export default function ChapterQuotesCard({ quotes = [], thinking = null }) {
           <div className="quote-list">
             {quotes.map((q) => (
               <blockquote key={q} className="quote-item">
-                {q}
+                <RichInlineText text={q} />
               </blockquote>
             ))}
           </div>
@@ -34,7 +35,7 @@ export default function ChapterQuotesCard({ quotes = [], thinking = null }) {
           >
             <span className="think-fold-q">
               <span className="mono think-badge">思考题</span>
-              <span>{thinking.question}</span>
+              <span><RichInlineText text={thinking.question} /></span>
             </span>
             <span className="think-action">
               <span>{open ? '收起解析' : '看解析'}</span>
@@ -43,13 +44,13 @@ export default function ChapterQuotesCard({ quotes = [], thinking = null }) {
           </button>
           {open && (
             <div className="think-fold-body anim-pop">
-              <p>{thinking.answer}</p>
+              <p><RichInlineText text={thinking.answer} /></p>
               {thinking.points && (
                 <div className="think-points">
                   {thinking.points.map((pt) => (
                     <div key={pt.label} className="think-point">
                       <strong>{pt.label}：</strong>
-                      <span>{pt.detail}</span>
+                      <span><RichInlineText text={pt.detail} /></span>
                     </div>
                   ))}
                 </div>

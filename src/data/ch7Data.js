@@ -1,6 +1,6 @@
 /**
  * Structured content & exact helpers for Chapter 7: Evaluation & Observability.
- * Grounded in reading_notes/07_Agent评估与可观测性.md.
+ * Grounded in bojieli/ai-agent-book Ch.7.
  */
 
 export const CH7_TOC = [
@@ -20,9 +20,9 @@ export function calcPassAtKApprox(p, k) {
 }
 
 export const PASS_PRESETS = [
-  { p: 0.8, label: '单步 80%（看着不低）' },
-  { p: 0.9, label: '单步 90%（常规水平）' },
-  { p: 0.99, label: '单步 99%（严苛工程）' },
+  { p: 0.8, label: '单次 80%（看着不低）' },
+  { p: 0.9, label: '单次 90%（常规水平）' },
+  { p: 0.99, label: '单次 99%（严苛工程）' },
 ];
 
 export const JUDGE_BIASES_TABLE = [
@@ -67,8 +67,8 @@ export const CH7_TIPS = [
     title: '学术打榜看 Pass@k，真实落地盯死 Pass^k',
     tag: '核心指标',
     bad: '看到演示里连试 5 次成了 1 次就以为“Agent 已经很靠谱了，可以上线”。',
-    good: '用 `Pass^k`（连续 k 次全过）衡量关键链路；想让 5 步流水线稳住 95%，单步成功率得逼近 99%。',
-    why: '多步串联成功率是单步概率的指数衰减——80% 连走 5 步只剩 32.8%，用户早就崩溃关掉了。',
+    good: '用 `Pass^k`（连续 k 次独立执行全部成功）衡量可靠性；想让 5 次（或 5 步串联）稳住 95%，单次/单步成功率得逼近 99%。',
+    why: '无论连续重复跑 k 次还是串联 k 个独立步骤，全部成功的概率都会指数衰减——80% 的 5 次方只剩 32.8%，用户早就崩溃关掉了。',
   },
   {
     title: '改长链路 Bug 时用“轨迹前缀回放”，别每次从第 1 步重烧钱',

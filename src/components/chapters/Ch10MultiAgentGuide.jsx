@@ -12,6 +12,7 @@ import {
 } from '../../data/ch10Data.js';
 import TipPrincipleList from '../TipPrincipleList.jsx';
 import ChapterQuotesCard from '../ChapterQuotesCard.jsx';
+import RichInlineText from '../RichInlineText.jsx';
 
 export default function Ch10MultiAgentGuide() {
   const [failId, setFailId] = useState('surrender');
@@ -112,7 +113,7 @@ export default function Ch10MultiAgentGuide() {
           </div>
 
           <div className="data-table-wrap" style={{ marginBottom: 12 }}>
-            <table className="data-table">
+            <table className="data-table cols-4">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>上下文策略</th>
@@ -125,9 +126,9 @@ export default function Ch10MultiAgentGuide() {
                 {CTX_SHARE_TABLE.map((row) => (
                   <tr key={row.mode}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.mode}</td>
-                    <td>{row.how}</td>
-                    <td>{row.pros}</td>
-                    <td>{row.cons}</td>
+                    <td><RichInlineText text={row.how} /></td>
+                    <td><RichInlineText text={row.pros} /></td>
+                    <td><RichInlineText text={row.cons} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -135,7 +136,7 @@ export default function Ch10MultiAgentGuide() {
           </div>
 
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-4">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>协作拓扑</th>
@@ -148,9 +149,9 @@ export default function Ch10MultiAgentGuide() {
                 {TOPOLOGIES_TABLE.map((row) => (
                   <tr key={row.topo}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.topo}</td>
-                    <td>{row.shape}</td>
-                    <td>{row.bestFor}</td>
-                    <td>{row.guard}</td>
+                    <td><RichInlineText text={row.shape} /></td>
+                    <td><RichInlineText text={row.bestFor} /></td>
+                    <td><RichInlineText text={row.guard} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -169,7 +170,7 @@ export default function Ch10MultiAgentGuide() {
 
         <div className="table-card">
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-3">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>失败模式</th>
@@ -198,8 +199,8 @@ export default function Ch10MultiAgentGuide() {
                         {sel ? '▸ ' : ''}
                         {row.name}
                       </td>
-                      <td>{row.symptom}</td>
-                      <td>{row.fix}</td>
+                      <td><RichInlineText text={row.symptom} /></td>
+                      <td><RichInlineText text={row.fix} /></td>
                     </tr>
                   );
                 })}
@@ -210,11 +211,11 @@ export default function Ch10MultiAgentGuide() {
           <div className="compare-pair" style={{ marginTop: 12 }}>
             <div className="compare-box is-bad">
               <strong>翻车现场 · {curFail.name}</strong>
-              <span>{curFail.scene}</span>
+              <span><RichInlineText text={curFail.scene} /></span>
             </div>
             <div className="compare-box is-good">
-              <strong>工程解法</strong>
-              <span>{curFail.fix}</span>
+              <strong>可落地的守卫配置 / 规则</strong>
+              <span><RichInlineText text={curFail.guardSnippet} /></span>
             </div>
           </div>
         </div>
@@ -245,14 +246,14 @@ export default function Ch10MultiAgentGuide() {
             </button>
           </div>
 
-          <p style={{ margin: '0 0 12px', fontSize: '0.86rem', color: 'var(--ink-muted)' }}>{curBp.summary}</p>
+          <p style={{ margin: '0 0 12px', fontSize: '0.86rem', color: 'var(--ink-muted)' }}><RichInlineText text={curBp.summary} /></p>
 
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-3">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>阶段 / 层级</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>对应章节</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>对应章节</th>
                   <th>怎么落地执行？</th>
                 </tr>
               </thead>
@@ -260,8 +261,8 @@ export default function Ch10MultiAgentGuide() {
                 {curBp.stages.map((st) => (
                   <tr key={st.stage}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{st.stage}</td>
-                    <td className="mono" style={{ color: 'var(--k-color)', whiteSpace: 'nowrap' }}>{st.chapters}</td>
-                    <td>{st.detail}</td>
+                    <td className="mono col-compact" style={{ color: 'var(--k-color)', whiteSpace: 'nowrap' }}>{st.chapters}</td>
+                    <td><RichInlineText text={st.detail} /></td>
                   </tr>
                 ))}
               </tbody>

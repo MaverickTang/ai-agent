@@ -1,6 +1,6 @@
 /**
  * Structured content & principle tables for Chapter 1.
- * Grounded in reading_notes/01_AI_Agent入门与整体架构.md.
+ * Grounded in bojieli/ai-agent-book Ch.1.
  */
 
 export const CH1_TOC = [
@@ -468,7 +468,7 @@ export const CH1_THINKING = {
   question: '既然大模型越来越强大，未来 Harness（工程外壳）还会存在吗？',
   answer: '会，但它会不断“往上搬”。按照 Rich Sutton 的《苦涩的教训》，底层那些替模型补短板的小技巧会逐渐被模型自己学会，但真实业务世界里的边界、权限和责任永远在模型外面。',
   points: [
-    { label: '会被模型慢慢吸收的', detail: '修 JSON 括号、写复杂 CoT 咒语、低级的语法格式重试（很多新模型已原生内化）。' },
+    { label: '会被模型慢慢吸收的', detail: '修 JSON 括号、写复杂 CoT（Chain-of-Thought，思维链）咒语、低级的语法格式重试（很多新模型已原生内化）。' },
     { label: '永远不会消失的', detail: '私有数据与内网工具接入、操作权限白名单、不可逆动作的人工审批、业务合规与结果审计。' },
   ],
 };

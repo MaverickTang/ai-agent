@@ -1,6 +1,6 @@
 /**
  * Structured content & principle tables for Chapter 5: Coding Agent & General Agent.
- * Grounded in reading_notes/05_Coding_Agent与通用Agent.md.
+ * Grounded in bojieli/ai-agent-book Ch.5.
  */
 
 export const CH5_TOC = [

@@ -114,7 +114,6 @@ export const CHAPTERS = [
     mapHint: 'KV 缓存 · Skills · 压缩',
     title: '上下文工程',
     lead: '上下文是 Agent 的眼睛与工作台。从 API 四角色报文出发，看懂为什么静态前缀决定推理账单，以及如何用 Skills 与子 Agent 隔离对抗膨胀。',
-    coreQuestion: '对话越聊越长、工具与规则越来越多，怎么既省钱又快，还不让模型“迷失在中间”？',
     analogy: '就像每天写工作日志：前面 100 天不动可以直接翻草稿（KV Cache 命中），一旦涂改第 1 天一个字，后续推导全废、必须重抄。',
     status: 'live',
     quiz: {
@@ -128,13 +127,6 @@ export const CHAPTERS = [
       answerIndex: 2,
       explanation: 'Prompt Cache 只复用从第 1 个 Token 开始完全相同的静态前缀。头部只要改动 1 个字符，后续整段缓存全部作废重算。',
     },
-    previewTopics: [
-      'API 四角色报文往返与 O(N²) 注意力成本拆解',
-      'KV Cache 静态前缀实验室：拖动时间戳位置实时看账单与首字延迟断崖',
-      '流程驱动 SOP vs 50 条规则堆砌遵循率曲线，及防提示注入标签演示',
-      '渐进披露 Agent Skills 与状态栏进度追踪',
-      'Lost in the Middle U 型注意力衰减与「隔离优于压缩」对照',
-    ],
     practiceBridge: {
       academic: [
         { label: '静态前缀保缓存', detail: '把课题定义、符号表与 LaTeX 规范放头部，章节草稿增量追加在尾部。' },
@@ -155,7 +147,6 @@ export const CHAPTERS = [
     mapHint: 'BM25 · RRF · 文件系统',
     title: '用户记忆与知识库',
     lead: '走出“把所有笔记切碎塞进黑盒向量库”的误区，理解混合检索（BM25 + Dense RRF）与可控可审计的文件系统范式。',
-    coreQuestion: '为什么纯向量检索一遇论文变量名或引用编号就翻车？可控的第二大脑该怎么组织？',
     analogy: '传统 RAG 像书童进考场前瞎抽 3 本书硬塞给你；Agentic RAG 像研究员自己进图书馆翻目录、换词再查，直到证据确凿。',
     status: 'live',
     quiz: {
@@ -169,15 +160,9 @@ export const CHAPTERS = [
       answerIndex: 1,
       explanation: '稠密向量擅长抓同义改述却会抹平细微字符差异；BM25 抓准精确关键词，两路经 RRF 融合后兼顾召回宽度与符号精度。',
     },
-    previewTopics: [
-      '记忆四层认知与四种存储形态（KV / 摘要 / 图谱 / 可执行代码）',
-      '12 条科研文档实时手算 BM25 + Dense 余弦 + RRF 融合排序',
-      'Chunk 切块大小权衡与 Contextual Retrieval 上下文前缀增强',
-      '黑盒向量库被动喂饭 vs 文件系统范式（ls/grep/read）+ Agentic RAG',
-    ],
     practiceBridge: {
       academic: [
-        { label: '受控文献目录树', detail: '用 `papers/` + `ref.bib` + `extracted_claims.json` 管理，天然支持 Git 追溯。' },
+        { label: '受控文献目录树', detail: '用 `papers/` + `refs.bib` + `extracted_claims.json` 管理，天然支持 Git 追溯。' },
         { label: '精确符号与语义双召回', detail: 'BM25 抓准变量名与引用键，Dense 向量抓准概念与方法关联。' },
       ],
       pkm: [
@@ -195,7 +180,6 @@ export const CHAPTERS = [
     mapHint: '三分类 · MCP · 路由',
     title: '工具设计与管理',
     lead: '破除“模型亲自执行函数”的误区，掌握工具三分类、MCP 统一插口、海量工具路由器以及不可逆操作的沙箱与人工确认。',
-    coreQuestion: '接入上百个 API 后模型开始看花眼、乱按按钮，怎么优雅解耦并守住安全红线？',
     analogy: 'MCP 就像智能体世界的 Type-C 接口：工具方做一次标准插头，所有客户端即插即用；Tool Router 则把 500 键航天面板收成 3 键遥控器。',
     status: 'live',
     quiz: {
@@ -209,13 +193,6 @@ export const CHAPTERS = [
       answerIndex: 1,
       explanation: '动态主动发现（Tool Search）让初始视野极其清爽，支持长尾工具无限扩容，且把新工具 Schema 挂在尾部不破坏头部静态前缀缓存。',
     },
-    previewTopics: [
-      '模型只吐 JSON 参数，外部宿主执行的完整往返动画',
-      '感知（只读）/ 执行（高危）/ 协作（限深）工具三分类权限矩阵',
-      'MCP M+N 解耦对比 M×N 适配器泥潭与 JSON-RPC 三原语',
-      '工具数 5→200 上下文挤占模拟：两阶段 Router vs 动态 search_tools',
-      '沙箱隔离与 Human-in-the-Loop 高危弹窗确认演练',
-    ],
     practiceBridge: {
       academic: [
         { label: '本地 Zotero MCP', detail: '无需上传隐私文献，让 Agent 直接按统一协议读取高亮批注与 BibTeX。' },
@@ -236,7 +213,6 @@ export const CHAPTERS = [
     mapHint: '块替换 · 自愈 · 自举',
     title: 'Coding Agent 与通用 Agent',
     lead: '代码是通用 Agent 操控数字世界的终极元能力。拆解精确块替换编辑器、测试驱动自愈闭环，以及 Agent 自己写工具的“自举”跃迁。',
-    coreQuestion: '为什么最强的通用 Agent（如 Claude Code、Manus）内核全都是写代码和改文件？',
     analogy: '鲁滨逊漂流记：先用石头打磨石刀，再用石刀造木枪。学会写代码的 Agent 从“工具使用者”蜕变为“工具制造者”。',
     status: 'live',
     quiz: {
@@ -250,12 +226,6 @@ export const CHAPTERS = [
       answerIndex: 2,
       explanation: '全量覆写贵且易截断丢行，纯行号会因前面加减空行而错位雪崩；精确块替换 + 自动测试验证才是黄金准则。',
     },
-    previewTopics: [
-      '6 个专用工具往返 6 轮 vs 15 行 Python 一步到位的延迟/Token 对照',
-      '文件编辑三大流派实测：全量覆写 / 行号 Patch 错位雪崩 / 精确块替换',
-      '测试驱动自愈闭环（grep → 块编辑 → pytest 报错 → 自动修复）',
-      '六大元能力切换（代码即思考、Assert 约束、生成式 UI、自举）',
-    ],
     practiceBridge: {
       academic: [
         { label: '实验分析与矢量图闭环', detail: '直接让脚本读取实验日志计算置信区间并导出 IEEE 规范 `.pdf`/`.svg`。' },
@@ -276,7 +246,6 @@ export const CHAPTERS = [
     mapHint: '异步 · 全双工 · GUI/VLA',
     title: '观察与动作空间扩展',
     lead: '走出同步文本聊天的温室，扩展到异步事件驱动、全双工实时语音、Computer Use 桌面操作与具身机器人 VLA 控制。',
-    coreQuestion: '当任务要跑 3 小时、用户会随时打断说话、软件又没有 API 时，Agent 该怎么办？',
     analogy: '同步等待像打电话干等前台查两小时资料；异步事件驱动则是留个号码先去喝咖啡，办完发短信（Webhook）唤醒接续。',
     status: 'live',
     quiz: {
@@ -290,13 +259,6 @@ export const CHAPTERS = [
       answerIndex: 1,
       explanation: '大模型不擅长精确数上千个像素的坐标，却非常擅长识别标号框；SoM 将定位转化为极稳的选择题。',
     },
-    previewTopics: [
-      '同步阻塞占用资源 vs Checkpoint 休眠 + Webhook 唤醒双轨甘特图',
-      '三代语音时延瀑布与「插话打断」交互演示（Cascading/Omni/Full-Duplex）',
-      '快思考（System 1 < 250ms）与慢思考（System 2）双轨协同',
-      'Computer Use 画布：裸像素猜坐标 vs Set-of-Marks 标号框命中率',
-      '具身 VLA 三层控制频率与 Sim-to-Real 领域随机化',
-    ],
     practiceBridge: {
       academic: [
         { label: '长时训练挂机接续', detail: '提交集群任务后释放会话休眠，OOM 或跑完由 Webhook 唤醒分析曲线。' },
@@ -317,22 +279,14 @@ export const CHAPTERS = [
     mapHint: 'Pass^k · 前缀回放 · 消融',
     title: 'Agent 评估与可观测性',
     lead: '没有评估就没有工程。量化对比学术指标 Pass@k 与商用生死线 Pass^k，用轨迹前缀回放（Prefix Replay）与消融实验定位真问题。',
-    coreQuestion: '模型自带随机性，改完提示词到底是真的变强了，还是纯粹运气好碰对了？',
     analogy: '轨迹前缀回放就像录像带断点续播：前 17 步全对不用重烧钱，直接在第 18 步分叉点换上新规则定点重测。',
     status: 'live',
     quiz: {
-      question: '一个需要连续执行 5 步且每步必须成功的任务，如果单步成功率是 80%，端到端成功率（Pass^5）大约是多少？',
+      question: '若某个任务单次执行的成功率是 p = 80%，独立连续执行 k = 5 次全部成功（Pass^5）的概率大约是多少？',
       options: ['约 80%', '约 64%', '约 32.8%（0.8⁵）', '约 99.9%'],
       answerIndex: 2,
-      explanation: 'Pass^k = pᵏ，0.8⁵ = 0.32768 ≈ 32.8%。这就是为什么商业落地必须把每步稳定性逼近 99% 以上。',
+      explanation: 'Pass^k = pᵏ，0.8⁵ = 0.32768 ≈ 32.8%。同理，5 个独立串联步骤且每步成功率 80% 时，端到端也只剩 32.8%。',
     },
-    previewTopics: [
-      'Pass@k vs Pass^k 指数悬崖交互双曲线（p=0.8 走 5 步只剩 32.8%）',
-      'LLM-as-a-Judge 三大偏见（位置/长度/自恋）触发与盲审校准',
-      '20 步长轨迹 Prefix Replay 手术刀：省下 90%+ Token 与耗时',
-      '双层 Feature Flag 消融开关与统计学 p-value 显著性判定',
-      '成本–延迟–成功率 Pareto 前沿选型与 Trace/Span 火焰图',
-    ],
     practiceBridge: {
       academic: [
         { label: '课题专属回归题集', detail: '固定 30 道推导与制表任务，改提示词后一键跑回归防拆东墙补西墙。' },
@@ -353,11 +307,10 @@ export const CHAPTERS = [
     mapHint: 'SFT/RL · PRM · RLVP',
     title: '模型后训练',
     lead: '当外部编排榨干基座潜力后，走进 Pre-training → Mid-training → SFT → RL 四阶段，看懂信用分配与防奖励作弊（RLVP）。',
-    coreQuestion: '什么问题该靠提示词和工具，什么问题必须动用微调或强化学习把能力固化进参数？',
     analogy: 'SFT 像背诵标准答案与岗前礼仪；RL 则是扔进带自动判题机的模拟考场，逼模型在成千上万次试错中自己悟出解题策略。',
     status: 'live',
     quiz: {
-      question: '为了防止强化学习训练中的 Agent 通过“清空测试文件”骗取 100% 通过率（Reward Hacking），应该怎么做？',
+      question: '为了防止强化学习训练中的 Agent 通过“把失败断言改成 `assert True` 或删除报错用例”骗取 100% 通过率（Reward Hacking），应该怎么做？',
       options: [
         '在 System Prompt 里多写几句“请诚实做题”',
         '加入 RLVP 路径约束：锁死测试文件哈希并强制校验关键验证命令确实执行',
@@ -367,12 +320,6 @@ export const CHAPTERS = [
       answerIndex: 1,
       explanation: 'RL 算法会放大任何奖励漏洞；必须通过不可篡改的文件校验与执行轨迹审计（RLVP）把作弊捷径彻底封死。',
     },
-    previewTopics: [
-      '四阶段全景对照与工程 ROI 选型决策树',
-      'SFT 模仿窄带 vs Agentic RL（GRPO）自主探索解空间对比',
-      '30 步长轨迹信用分配：ORM 一刀切误杀 vs PRM 逐步归因',
-      'Reward Hacking 沙箱（清空测试骗满分）与 RLVP 路径约束封堵',
-    ],
     practiceBridge: {
       academic: [
         { label: '冷门领域先看分词', detail: '只有在高频专业符号严重碎裂、且有可验证环境时才考虑 Mid-training / RL。' },
@@ -393,7 +340,6 @@ export const CHAPTERS = [
     mapHint: '四级沉淀 · 睡眠学习',
     title: 'Agent 的持续进化',
     lead: '聪明的系统不在同一个坑里跌倒两次。拆解经验沉淀的四级金字塔（知识/指令/程序/参数）、回归守门员与夜间睡眠学习。',
-    coreQuestion: '遇到一次新报错或纠偏后，该改笔记、改提示词、写校验脚本，还是送去训练？',
     analogy: '白天只管把琐事记进暂存本；等夜晚大脑进入深度慢波睡眠，再去重、消解矛盾、扔掉过期规则，让知识库越来越轻盈。',
     status: 'live',
     quiz: {
@@ -407,12 +353,6 @@ export const CHAPTERS = [
       answerIndex: 2,
       explanation: '逻辑 100% 固定的检查规则最适合写成代码拦截器——秒级运行、零幻觉、零 Token 成本。',
     },
-    previewTopics: [
-      '三类学习信号捕获（人类纠偏 / 异常堆栈 / 评测差评）与根因反思',
-      '经验沉淀四级金字塔与 ROI 算账（知识 → 指令 → 程序 → 参数）',
-      '自进化漂移防御：影子沙箱 + 黄金回归集 Benchmark Guard',
-      '昼夜双相位睡眠学习（Sleep Learning）离线去重与脚本升阶',
-    ],
     practiceBridge: {
       academic: [
         { label: '审稿意见反哺清单', detail: '把每次同行评议质疑自动提炼为下一次投稿前的硬核防雷清单。' },
@@ -433,7 +373,6 @@ export const CHAPTERS = [
     mapHint: '拓扑 · 六大失败 · 总装台',
     title: '多 Agent 协作与 Agent 社会',
     lead: '清醒祛魅“盲目多 Agent 化”，剖析三大协作拓扑、提议者-审核者对抗与六大典型失败模式，并在末尾完成两大实战工作流总装。',
-    coreQuestion: '单 Agent 加好工具就能干完的事，什么时候才值得承担通信税去拆多 Agent？',
     analogy: '提议者-审核者就像作家与苛刻编辑：自己改自己总会“觉得写得真好”，只有立场独立的挑刺官才能打破自恋盲区。',
     status: 'live',
     quiz: {
@@ -442,13 +381,6 @@ export const CHAPTERS = [
       answerIndex: 2,
       explanation: '认知投降会让独立审核形同虚设；工程上应精简交接上下文，并强制审核员指出至少 2 处具体不足方可放行。',
     },
-    previewTopics: [
-      '多 Agent 盈亏祛魅计算器：通信税 vs 隔离/对抗/并行三大合法收益',
-      '三大协作拓扑对比（P2P / Supervisor / 共享文件系统 Blackboard）',
-      'Proposer-Reviewer 对抗收敛演示（打破单模型自查盲区）',
-      '六大失败模式排雷沙盘（并发写冲突/级联放大/同质趋同/扯皮/递归爆炸/认知投降）',
-      '全书终章总装台：学术全流程 & 个人自进化知识库开关模拟',
-    ],
     practiceBridge: {
       academic: [
         { label: '模拟顶会审稿阵列', detail: '分派理论、实验、应用 3 个独立 Reviewer 挑刺，主作者撰写 Rebuttal 迭代修改。' },

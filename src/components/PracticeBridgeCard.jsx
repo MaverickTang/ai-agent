@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BookOpen, GraduationCap } from 'lucide-react';
+import RichInlineText from './RichInlineText.jsx';
 
 export default function PracticeBridgeCard({ chapterTitle, bridge }) {
   const [tab, setTab] = useState('academic');
@@ -38,8 +39,8 @@ export default function PracticeBridgeCard({ chapterTitle, bridge }) {
       <div className="practice-bridge-list">
         {items.map((item) => (
           <div key={item.label} className="practice-bridge-item">
-            <strong>{item.label}</strong>
-            <span>{item.detail}</span>
+            <strong><RichInlineText text={item.label} /></strong>
+            <span><RichInlineText text={item.detail} /></span>
           </div>
         ))}
       </div>

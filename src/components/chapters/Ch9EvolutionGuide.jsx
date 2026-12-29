@@ -13,6 +13,7 @@ import {
 import { FormulaDetailFold, FormulaStepCard } from '../FormulaFlow.jsx';
 import TipPrincipleList from '../TipPrincipleList.jsx';
 import ChapterQuotesCard from '../ChapterQuotesCard.jsx';
+import RichInlineText from '../RichInlineText.jsx';
 
 export default function Ch9EvolutionGuide() {
   const [lessonId, setLessonId] = useState('l3');
@@ -65,10 +66,11 @@ export default function Ch9EvolutionGuide() {
           total={1}
           title="经验沉淀四级递进法则（越靠左越轻、越稳）"
           tone="#52d1a0"
-          tex={String.raw`\begin{aligned}
-\text{知识 (Markdown)} &\longrightarrow \text{指令 (Skill)} \\
-&\longrightarrow \text{程序 (Code)} \longrightarrow \text{参数 (Weights)}
-\end{aligned}`}
+          tex={String.raw`\begin{gathered}
+\text{知识 (Markdown)} \to \text{指令 (Skill)} \\
+\to \text{程序 (Code)} \\
+\to \text{参数 (Weights)}
+\end{gathered}`}
           summary="绝大部分问题停在前三级就能又快又稳地根治；只有极高频且说不清的直觉，才值得升阶到微调参数。"
         >
           <FormulaDetailFold title="为什么说“能写成程序就别用自然语言求模型”？" tag="工程原则" tone="#52d1a0">
@@ -96,13 +98,13 @@ export default function Ch9EvolutionGuide() {
           </div>
 
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-5">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>演化层级</th>
                   <th>表现形态</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>生效速度</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>回滚难度</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>生效速度</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>回滚难度</th>
                   <th>最适合存什么？</th>
                 </tr>
               </thead>
@@ -113,16 +115,16 @@ export default function Ch9EvolutionGuide() {
                       {curLesson.target === row.id ? '★ ' : ''}
                       {row.level}
                     </td>
-                    <td>{row.form}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}>{row.speed}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}>{row.rollback}</td>
-                    <td>{row.bestFor}</td>
+                    <td><RichInlineText text={row.form} /></td>
+                    <td className="col-compact" style={{ whiteSpace: 'nowrap' }}>{row.speed}</td>
+                    <td className="col-compact" style={{ whiteSpace: 'nowrap' }}>{row.rollback}</td>
+                    <td><RichInlineText text={row.bestFor} /></td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <div className="insight-note ok"><strong>推荐归宿：</strong>{curLesson.reason}</div>
+          <div className="insight-note ok"><strong>推荐归宿：</strong><RichInlineText text={curLesson.reason} /></div>
         </div>
       </section>
 
@@ -175,7 +177,7 @@ export default function Ch9EvolutionGuide() {
         <div className="stage-grid-2">
           <div className="table-card">
             <div className="data-table-wrap">
-              <table className="data-table" style={{ minWidth: 320 }}>
+              <table className="data-table cols-3">
                 <thead>
                   <tr>
                     <th style={{ whiteSpace: 'nowrap' }}>相位</th>
@@ -187,8 +189,8 @@ export default function Ch9EvolutionGuide() {
                   {SLEEP_PHASES_TABLE.map((row) => (
                     <tr key={row.phase}>
                       <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.phase}</td>
-                      <td>{row.goal}</td>
-                      <td>{row.ops}</td>
+                      <td><RichInlineText text={row.goal} /></td>
+                      <td><RichInlineText text={row.ops} /></td>
                     </tr>
                   ))}
                 </tbody>

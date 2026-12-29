@@ -17,6 +17,7 @@ import {
 import { FormulaDetailFold, FormulaStepCard } from '../FormulaFlow.jsx';
 import TipPrincipleList from '../TipPrincipleList.jsx';
 import ChapterQuotesCard from '../ChapterQuotesCard.jsx';
+import RichInlineText from '../RichInlineText.jsx';
 
 export default function Ch3MemoryGuide() {
   const [queryId, setQueryId] = useState('exact');
@@ -75,7 +76,7 @@ export default function Ch3MemoryGuide() {
             <span className="table-card-title">核心对照表 · 长期记忆的四种存储形态</span>
           </div>
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-4">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>存储形态</th>
@@ -89,8 +90,8 @@ export default function Ch3MemoryGuide() {
                   <tr key={row.form}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.form}</td>
                     <td className="mono" style={{ fontSize: '0.75rem' }}>{row.format}</td>
-                    <td>{row.bestFor}</td>
-                    <td>{row.limit}</td>
+                    <td><RichInlineText text={row.bestFor} /></td>
+                    <td><RichInlineText text={row.limit} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -114,7 +115,7 @@ export default function Ch3MemoryGuide() {
             <span className="table-card-title">核心对照表 · 稠密向量 vs 稀疏 BM25 vs 混合检索</span>
           </div>
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-4">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>检索方式</th>
@@ -127,9 +128,9 @@ export default function Ch3MemoryGuide() {
                 {RETRIEVAL_COMPARE_TABLE.map((row) => (
                   <tr key={row.method}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.method}</td>
-                    <td>{row.mechanism}</td>
-                    <td>{row.strength}</td>
-                    <td>{row.weakness}</td>
+                    <td><RichInlineText text={row.mechanism} /></td>
+                    <td><RichInlineText text={row.strength} /></td>
+                    <td><RichInlineText text={row.weakness} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -175,28 +176,28 @@ export default function Ch3MemoryGuide() {
           </div>
 
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-6">
               <thead>
                 <tr>
-                  <th style={{ whiteSpace: 'nowrap' }}>RRF 名次</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>RRF 名次</th>
                   <th style={{ whiteSpace: 'nowrap' }}>文档</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>BM25 榜</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>Dense 榜</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>RRF 总分</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>BM25 榜</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>Dense 榜</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>RRF 总分</th>
                   <th>命中片段预览</th>
                 </tr>
               </thead>
               <tbody>
                 {rankedDocs.map((doc, idx) => (
                   <tr key={doc.id} className={idx === 0 ? 'is-highlight' : ''}>
-                    <td className="mono" style={{ color: idx === 0 ? 'var(--ok-color)' : 'var(--ink-subtle)', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                    <td className="mono col-compact" style={{ color: idx === 0 ? 'var(--ok-color)' : 'var(--ink-subtle)', fontWeight: 600, whiteSpace: 'nowrap' }}>
                       {idx === 0 ? '★ #1' : `#${idx + 1}`}
                     </td>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{doc.title}</td>
-                    <td className="mono" style={{ whiteSpace: 'nowrap' }}>{`#${doc.bm25}`}</td>
-                    <td className="mono" style={{ whiteSpace: 'nowrap' }}>{`#${doc.dense}`}</td>
-                    <td className="mono" style={{ color: 'var(--kv-color)', whiteSpace: 'nowrap' }}>{doc.rrf.toFixed(5)}</td>
-                    <td>{doc.snippet}</td>
+                    <td className="mono col-compact" style={{ whiteSpace: 'nowrap' }}>{`#${doc.bm25}`}</td>
+                    <td className="mono col-compact" style={{ whiteSpace: 'nowrap' }}>{`#${doc.dense}`}</td>
+                    <td className="mono col-compact" style={{ color: 'var(--kv-color)', whiteSpace: 'nowrap' }}>{doc.rrf.toFixed(5)}</td>
+                    <td><RichInlineText text={doc.snippet} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -229,7 +230,7 @@ export default function Ch3MemoryGuide() {
             </div>
           </div>
           <pre className="orch-prompt-pre">{curChunk.text}</pre>
-          <div className={`insight-note ${chunkMode === 'good' ? 'ok' : 'hot'}`}>{curChunk.note}</div>
+          <div className={`insight-note ${chunkMode === 'good' ? 'ok' : 'hot'}`}><RichInlineText text={curChunk.note} /></div>
         </div>
       </section>
 
@@ -249,7 +250,7 @@ export default function Ch3MemoryGuide() {
               <span className="table-card-title">黑盒向量库 vs 文件系统范式</span>
             </div>
             <div className="data-table-wrap">
-              <table className="data-table">
+              <table className="data-table cols-3">
                 <thead>
                   <tr>
                     <th style={{ whiteSpace: 'nowrap' }}>对比维度</th>
@@ -261,8 +262,8 @@ export default function Ch3MemoryGuide() {
                   {FS_VS_VECTOR_TABLE.map((row) => (
                     <tr key={row.dim}>
                       <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.dim}</td>
-                      <td>{row.vector}</td>
-                      <td>{row.fs}</td>
+                      <td><RichInlineText text={row.vector} /></td>
+                      <td><RichInlineText text={row.fs} /></td>
                     </tr>
                   ))}
                 </tbody>

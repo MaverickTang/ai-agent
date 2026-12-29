@@ -98,7 +98,7 @@ export function GlobalPipelineMap({ activeChId, completed, onJumpChapter }) {
       <div className="roadmap-head">
         <div>
           <h3 className="roadmap-title">全站 10 章五幕知识地图 · 从单轮聊天框长成自进化智能体</h3>
-          <p className="roadmap-sub">悬停任意章节查看上下游衔接 · 点击切换章节（绿色边框为已上线交互实验）</p>
+          <p className="roadmap-sub">悬停任意章节查看上下游衔接 · 点击切换章节（绿色边框为已上线章节）</p>
         </div>
         <span className="mono roadmap-focus-tag" style={{ color: actTone }}>
           {`当前查看：${focusedCh.num} ${focusedCh.short}`}
@@ -184,7 +184,7 @@ export function GlobalPipelineMap({ activeChId, completed, onJumpChapter }) {
                   {`CH ${ch.id.replace('ch', '').padStart(2, '0')}`}
                 </text>
                 <text x={box.x + box.w - 9} y={box.y + 18} textAnchor="end" fill={isLive ? '#63d48c' : '#6c6a66'} fontSize="8.8" fontFamily="var(--mono)">
-                  {isDone ? '✓ 已学' : isLive ? '● 可玩' : '预告'}
+                  {isDone ? '✓ 已学' : isLive ? '● 已上线' : '待更'}
                 </text>
                 <text x={box.x + 10} y={box.y + 39} fill="#f2efe9" fontSize="11.8" fontWeight="500">
                   {ch.short}
@@ -209,16 +209,17 @@ export function GlobalPipelineMap({ activeChId, completed, onJumpChapter }) {
               {act.chapters.map((c) => {
                 const isActive = c.chId === activeChId;
                 const isLive = c.status === 'live';
+                const isDone = Boolean(completed?.[c.chId]);
                 return (
                   <button
                     key={c.chId}
                     type="button"
-                    className={`infra-m-chip ${isActive ? 'active' : ''} ${isLive ? 'is-live' : ''}`}
+                    className={`infra-m-chip ${isActive ? 'active' : ''} ${isLive ? 'is-live' : ''} ${isDone ? 'is-done' : ''}`}
                     onClick={() => onJumpChapter?.(c.chId)}
                   >
                     <span className="mono">{c.num}</span>
                     <span>{c.label}</span>
-                    <span className="infra-m-dot">{isLive ? '可玩' : '预告'}</span>
+                    <span className="infra-m-dot">{isDone ? '✓ 已学' : isLive ? '已上线' : '待更'}</span>
                   </button>
                 );
               })}

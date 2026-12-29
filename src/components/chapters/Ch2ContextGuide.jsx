@@ -16,6 +16,7 @@ import {
 import { FormulaDetailFold, FormulaStepCard } from '../FormulaFlow.jsx';
 import TipPrincipleList from '../TipPrincipleList.jsx';
 import ChapterQuotesCard from '../ChapterQuotesCard.jsx';
+import RichInlineText from '../RichInlineText.jsx';
 
 export default function Ch2ContextGuide() {
   const [kvMode, setKvMode] = useState('good');
@@ -60,11 +61,11 @@ export default function Ch2ContextGuide() {
             <span className="table-card-title">核心对照表 · API 四种角色职责与注意点</span>
           </div>
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-4">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>role</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>谁发的？</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>谁发的？</th>
                   <th>装什么内容？</th>
                   <th>工程注意点</th>
                 </tr>
@@ -73,9 +74,9 @@ export default function Ch2ContextGuide() {
                 {API_ROLES_TABLE.map((row) => (
                   <tr key={row.role}>
                     <td className="mono" style={{ color: 'var(--q-color)', fontWeight: 600, whiteSpace: 'nowrap' }}>{row.role}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}>{row.sender}</td>
-                    <td>{row.content}</td>
-                    <td>{row.note}</td>
+                    <td className="col-compact" style={{ whiteSpace: 'nowrap' }}>{row.sender}</td>
+                    <td><RichInlineText text={row.content} /></td>
+                    <td><RichInlineText text={row.note} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -104,10 +105,10 @@ export default function Ch2ContextGuide() {
           total={1}
           title="静态前缀与动态挂载分区原则"
           tone="#4fd1c5"
-          tex={String.raw`\begin{aligned}
-\text{Context} &= \underbrace{\text{System} \oplus \text{BaseTools}}_{\text{绝对静态前缀（命中缓存）}} \\
-&\quad \oplus \underbrace{\text{Skills} \oplus \text{Status} \oplus \text{History}}_{\text{尾部动态区（增量计算）}}
-\end{aligned}`}
+          tex={String.raw`\begin{gathered}
+\text{Context} = \underbrace{\text{System} \oplus \text{BaseTools}}_{\text{静态前缀（命中缓存）}} \\
+\oplus \underbrace{\text{Skills} \oplus \text{Status} \oplus \text{History}}_{\text{尾部动态区（增量计算）}}
+\end{gathered}`}
           summary="把不变的系统规矩与基础工具锁死在最前面；把按需载入的 Skills、实时时间/进度状态栏与新增对话统统往后放。"
         >
           <FormulaDetailFold title="为什么头部改 1 个字会连累后面整段缓存失效？" tag="底层直觉" tone="#4fd1c5">
@@ -153,7 +154,7 @@ export default function Ch2ContextGuide() {
                 </g>
               ))}
               <text x="16" y="96" fontSize="9.2" fontFamily="var(--mono)" fill={kvMode === 'good' ? '#52d1a0' : '#d4735e'}>
-                {`前缀缓存命中：${kvCase.hitRate}   ｜   典型首字延迟 (TTFT)：${kvCase.ttft}`}
+                {`前缀缓存命中：${kvCase.hitRate}   ｜   典型首字延迟（TTFT, Time to First Token）：${kvCase.ttft}`}
               </text>
             </svg>
           </div>
@@ -211,12 +212,12 @@ export default function Ch2ContextGuide() {
             <span className="table-card-title">核心对照表 · 静态提示词 vs 动态 Skills vs 状态栏</span>
           </div>
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-5">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>组成部分</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>变化频率</th>
-                  <th style={{ whiteSpace: 'nowrap' }}>放置位置</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>变化频率</th>
+                  <th className="col-compact" style={{ whiteSpace: 'nowrap' }}>放置位置</th>
                   <th>装什么？</th>
                   <th>解决什么痛点？</th>
                 </tr>
@@ -225,10 +226,10 @@ export default function Ch2ContextGuide() {
                 {CONTEXT_LAYERS_TABLE.map((row) => (
                   <tr key={row.layer}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.layer}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}>{row.updateFreq}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}>{row.location}</td>
-                    <td>{row.role}</td>
-                    <td>{row.benefit}</td>
+                    <td className="col-compact" style={{ whiteSpace: 'nowrap' }}>{row.updateFreq}</td>
+                    <td className="col-compact" style={{ whiteSpace: 'nowrap' }}>{row.location}</td>
+                    <td><RichInlineText text={row.role} /></td>
+                    <td><RichInlineText text={row.benefit} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -284,7 +285,7 @@ export default function Ch2ContextGuide() {
           </div>
 
           <div className="data-table-wrap">
-            <table className="data-table">
+            <table className="data-table cols-5">
               <thead>
                 <tr>
                   <th style={{ whiteSpace: 'nowrap' }}>瘦身策略</th>
@@ -298,10 +299,10 @@ export default function Ch2ContextGuide() {
                 {COMPRESSION_TABLE.map((row) => (
                   <tr key={row.method}>
                     <td style={{ color: 'var(--ink)', fontWeight: 500, whiteSpace: 'nowrap' }}>{row.method}</td>
-                    <td>{row.how}</td>
-                    <td>{row.pros}</td>
-                    <td>{row.cons}</td>
-                    <td>{row.bestFor}</td>
+                    <td><RichInlineText text={row.how} /></td>
+                    <td><RichInlineText text={row.pros} /></td>
+                    <td><RichInlineText text={row.cons} /></td>
+                    <td><RichInlineText text={row.bestFor} /></td>
                   </tr>
                 ))}
               </tbody>
